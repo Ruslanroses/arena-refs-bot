@@ -9,6 +9,10 @@ on:
         description: 'Отправить только этому chat_id (пусто = всем подписчикам)'
         required: false
         default: ''
+      dry_run:
+        description: '1 = только поиск, в Telegram ничего не уходит'
+        required: false
+        default: ''
 
 jobs:
   run-bot:
@@ -56,6 +60,7 @@ jobs:
           GIST_ID: ${{ secrets.GIST_ID }}
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
           TARGET_CHAT_ID: ${{ github.event.inputs.target_chat_id }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: python arena_refs_bot.py
 
       - name: Save seen_ids
